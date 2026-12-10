@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-// A tiny client-side router: three pages don't need a routing library.
+// A tiny client-side router: a handful of pages don't need a routing library.
 
 const NAVIGATE_EVENT = 'app:navigate';
 

@@ -21,6 +21,13 @@ export const PAGES: PageMeta[] = [
       'Computer engineer and full-stack web developer in Kathmandu, Nepal. I build and publish websites, online stores and web apps for companies and NGOs.'
   },
   {
+    route: '/experience',
+    urlPath: '/experience/',
+    title: 'Experience | Nitesh Panthi, Full-Stack Web Developer',
+    description:
+      'My work as a web developer: lead tech engineer at Mr Bio, lead web developer at Focus Multi Agro, freelance websites, a government contract and volunteering.'
+  },
+  {
     route: '/projects',
     urlPath: '/projects/',
     title: 'Projects | Nitesh Panthi, Full-Stack Web Developer',

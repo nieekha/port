@@ -4,6 +4,7 @@ import { Link, normalizePath, usePath } from '../router';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
+  { label: 'Experience', to: '/experience/' },
   { label: 'Projects', to: '/projects/' },
   { label: 'Playground', to: '/playground/' },
   { label: 'Certifications', to: '/certifications/' },

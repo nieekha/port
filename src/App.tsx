@@ -5,6 +5,7 @@ import About from './components/About';
 import Projects from './components/Projects';
 import Playground from './components/Playground';
 import Certifications from './components/Certifications';
+import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import NextPageLink from './components/NextPageLink';
@@ -86,7 +87,12 @@ function App() {
     } font-sans`}>
       <Header theme={theme} onThemeToggle={toggleTheme} />
       <main>
-        {path === '/projects' ? (
+        {path === '/experience' ? (
+          <div className={theme === 'dark' ? 'pt-12 bg-gray-900' : 'pt-12 bg-gray-50'}>
+            <Experience theme={theme} />
+            <NextPageLink theme={theme} surface="gray" to="/projects/" eyebrow="See what I've built" label="Browse my projects" />
+          </div>
+        ) : path === '/projects' ? (
           <div className={`pt-12 ${theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50'}`}>
             <Projects theme={theme} />
             <NextPageLink theme={theme} surface="gray" to="/playground/" eyebrow="Want something more playful?" label="Play my browser games" />
