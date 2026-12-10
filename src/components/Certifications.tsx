@@ -6,6 +6,7 @@ interface Certification {
   issuer: string;
   date: string;
   skills?: string[];
+  credentialId?: string;
   credentialUrl?: string;
 }
 
@@ -15,12 +16,20 @@ const certifications: Certification[] = [
     issuer: 'Microsoft & LinkedIn Learning',
     date: 'Dec 2025',
     skills: ['Machine Learning', 'Azure AI Studio', 'Generative AI'],
-    credentialUrl: '/certificates/microsoft-azure-ai-essentials.pdf'
+    credentialId: '929c020370dd4adf49300ef64be0a95702e9cc64bdaedef50616946de6c35d50',
+    credentialUrl: 'https://www.linkedin.com/learning/certificates/929c020370dd4adf49300ef64be0a95702e9cc64bdaedef50616946de6c35d50'
   },
   {
     title: 'Artificial Intelligence Fundamentals',
     issuer: 'IBM',
     date: 'Dec 2025'
+  },
+  {
+    title: 'AWS Blockchain Node Runners for BNB Chain',
+    issuer: 'Binance Academy & AWS',
+    date: 'Nov 2025',
+    credentialId: '79a521cf258f63ff1953f8307049af56a00a183a6f3fddc26e624c08cd1d5177',
+    credentialUrl: 'https://www.binance.com/en/academy/courses/certificate/79a521cf258f63ff1953f8307049af56a00a183a6f3fddc26e624c08cd1d5177'
   }
 ];
 
@@ -40,7 +49,7 @@ const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
         <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} mb-12 max-w-2xl`}>
           Courses I've completed to build on my work in AI and cloud.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {certifications.map((cert) => (
             <div
               key={cert.title}
@@ -71,6 +80,14 @@ const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
                     ))}
                   </div>
                 )}
+                {cert.credentialId && (
+                  <p
+                    className={`text-xs mb-3 truncate ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}
+                    title={cert.credentialId}
+                  >
+                    Credential ID: <span className="font-mono">{cert.credentialId}</span>
+                  </p>
+                )}
                 {cert.credentialUrl && (
                   <a
                     href={cert.credentialUrl}
@@ -80,7 +97,7 @@ const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
                       theme === 'dark' ? 'text-blue-400 hover:text-blue-300' : 'text-blue-600 hover:text-blue-800'
                     }`}
                   >
-                    <span>View certificate</span>
+                    <span>Show credential</span>
                     <ExternalLink size={16} aria-hidden="true" />
                   </a>
                 )}
