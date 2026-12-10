@@ -3,8 +3,6 @@ import { Menu, X, Sun, Moon } from 'lucide-react';
 import { Link, usePath } from '../router';
 
 const NAV_ITEMS = [
-  { label: 'Home', to: '/' },
-  { label: 'About', to: '/#about' },
   { label: 'Projects', to: '/projects' },
   { label: 'Playground', to: '/playground' },
   { label: 'Certifications', to: '/#certifications' },
