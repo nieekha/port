@@ -116,7 +116,7 @@ const Header: React.FC<HeaderProps> = ({ theme, onThemeToggle }) => {
 
         <nav className="hidden md:flex items-center space-x-8">
           <ul className="flex space-x-8">
-            {['Home', 'About', 'Projects', 'Contact'].map((item) => (
+            {['Home', 'About', 'Projects', 'Certifications', 'Contact'].map((item) => (
               <li key={item}>
                 <a
                   href={`#${item.toLowerCase()}`}
@@ -153,7 +153,7 @@ const Header: React.FC<HeaderProps> = ({ theme, onThemeToggle }) => {
           theme === 'dark' ? 'bg-gray-900' : 'bg-white'
         }`}>
           <ul className="py-4">
-            {['Home', 'About', 'Projects', 'Contact'].map((item) => (
+            {['Home', 'About', 'Projects', 'Certifications', 'Contact'].map((item) => (
               <li key={item}>
                 <a
                   href={`#${item.toLowerCase()}`}

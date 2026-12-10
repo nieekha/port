@@ -1,0 +1,96 @@
+import React from 'react';
+import { Award, ExternalLink } from 'lucide-react';
+
+interface Certification {
+  title: string;
+  issuer: string;
+  date: string;
+  skills?: string[];
+  credentialUrl?: string;
+}
+
+const certifications: Certification[] = [
+  {
+    title: 'Microsoft Azure AI Essentials Professional Certificate',
+    issuer: 'Microsoft & LinkedIn Learning',
+    date: 'Dec 2025',
+    skills: ['Machine Learning', 'Azure AI Studio', 'Generative AI'],
+    credentialUrl: '/certificates/microsoft-azure-ai-essentials.pdf'
+  },
+  {
+    title: 'Artificial Intelligence Fundamentals',
+    issuer: 'IBM',
+    date: 'Dec 2025'
+  }
+];
+
+interface CertificationsProps {
+  theme: 'light' | 'dark';
+}
+
+const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
+  return (
+    <section id="certifications" className={`py-24 px-6 lg:px-12 transition-colors duration-300 ${
+      theme === 'dark' ? 'bg-gray-900' : 'bg-white'
+    }`}>
+      <div className="max-w-6xl mx-auto">
+        <h2 className={`text-3xl font-bold mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+          Certifications
+        </h2>
+        <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} mb-12 max-w-2xl`}>
+          Courses I've completed to build on my work in AI and cloud.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {certifications.map((cert) => (
+            <div
+              key={cert.title}
+              className={`flex gap-5 p-6 rounded-lg transition-all duration-300 ${
+                theme === 'dark' ? 'bg-gray-800' : 'bg-gray-50'
+              }`}
+            >
+              <div className={`shrink-0 h-12 w-12 rounded-full flex items-center justify-center ${
+                theme === 'dark' ? 'bg-blue-500/15 text-blue-400' : 'bg-blue-100 text-blue-600'
+              }`}>
+                <Award size={24} aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <h3 className={`text-lg font-bold mb-1 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+                  {cert.title}
+                </h3>
+                <p className={`text-sm mb-3 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                  {cert.issuer} · {cert.date}
+                </p>
+                {cert.skills && (
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {cert.skills.map((skill) => (
+                      <span key={skill} className={`px-3 py-1 text-sm rounded-full ${
+                        theme === 'dark' ? 'bg-gray-700 text-gray-300' : 'bg-white text-gray-700'
+                      }`}>
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {cert.credentialUrl && (
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1 transition-colors duration-300 ${
+                      theme === 'dark' ? 'text-blue-400 hover:text-blue-300' : 'text-blue-600 hover:text-blue-800'
+                    }`}
+                  >
+                    <span>View certificate</span>
+                    <ExternalLink size={16} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Certifications;
