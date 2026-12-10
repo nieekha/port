@@ -43,7 +43,7 @@ interface CertificationsProps {
 const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
   return (
     <section id="certifications" className={`py-24 px-6 lg:px-12 transition-colors duration-300 ${
-      theme === 'dark' ? 'bg-gray-900' : 'bg-white'
+      theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50'
     }`}>
       <div className="max-w-6xl mx-auto">
         <h2 className={`text-3xl font-bold mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
@@ -57,7 +57,7 @@ const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
             <div
               key={cert.title}
               className={`flex gap-5 p-6 rounded-lg transition-all duration-300 ${
-                theme === 'dark' ? 'bg-gray-800' : 'bg-gray-50'
+                theme === 'dark' ? 'bg-gray-800' : 'bg-white'
               }`}
             >
               <div className={`shrink-0 h-12 w-12 rounded-full flex items-center justify-center ${
@@ -76,7 +76,7 @@ const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
                   <div className="flex flex-wrap gap-2 mb-4">
                     {cert.skills.map((skill) => (
                       <span key={skill} className={`px-3 py-1 text-sm rounded-full ${
-                        theme === 'dark' ? 'bg-gray-700 text-gray-300' : 'bg-white text-gray-700'
+                        theme === 'dark' ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-700'
                       }`}>
                         {skill}
                       </span>

@@ -6,6 +6,7 @@ export interface ProjectData {
   technologies: string[];
   liveUrl?: string;
   githubUrl?: string;
+  note?: string;
 }
 
 const projectsData: ProjectData[] = [
@@ -40,6 +41,14 @@ const projectsData: ProjectData[] = [
     image: "/projects/lmrr.svg",
     technologies: ["Django", "Python", "pandas", "scikit-learn"],
     githubUrl: "https://github.com/Tricch/LMRR"
+  },
+  {
+    id: 5,
+    title: "Chores Quest",
+    description: "A web app that turns household chores into a game for a family. Parents create quests with point values and approve them when they're done. Kids earn spendable points and permanent XP, level up every 200 XP, trade points for rewards in a shop and compete on a leaderboard. Separate parent and kid logins, each with their own dashboard.",
+    image: "/projects/chores-quest.jpg",
+    technologies: ["Python", "Flask", "SQLite", "Jinja2", "CSS Grid"],
+    note: "Private client project"
   }
 ];
 

@@ -47,6 +47,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, theme }) => {
           ))}
         </div>
         <div className="flex gap-4">
+          {project.note && !project.liveUrl && !project.githubUrl && (
+            <span className={`text-sm italic ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+              {project.note}
+            </span>
+          )}
           {project.liveUrl && (
             <a 
               href={project.liveUrl} 
@@ -97,7 +102,7 @@ const Projects: React.FC<ProjectsProps> = ({ theme }) => {
           My Projects
         </h2>
         <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} mb-12 max-w-2xl`}>
-          Real work I've built and shipped: company websites, an online store and AI projects.
+          Real work I've built and shipped: company websites, an online store, AI projects and a web app for a family.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projectsData.map((project) => (

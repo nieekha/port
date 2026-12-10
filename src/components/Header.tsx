@@ -114,9 +114,9 @@ const Header: React.FC<HeaderProps> = ({ theme, onThemeToggle }) => {
           main.<span className={theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}>tsx</span>
         </a>
 
-        <nav className="hidden md:flex items-center space-x-8">
+        <nav className="hidden lg:flex items-center space-x-8">
           <ul className="flex space-x-8">
-            {['Home', 'About', 'Projects', 'Certifications', 'Contact'].map((item) => (
+            {['Home', 'About', 'Projects', 'Playground', 'Certifications', 'Contact'].map((item) => (
               <li key={item}>
                 <a
                   href={`#${item.toLowerCase()}`}
@@ -133,7 +133,7 @@ const Header: React.FC<HeaderProps> = ({ theme, onThemeToggle }) => {
           <ThemeToggle />
         </nav>
 
-        <div className="flex items-center space-x-4 md:hidden">
+        <div className="flex items-center space-x-4 lg:hidden">
           <ThemeToggle />
           <button
             className={`${
@@ -149,11 +149,11 @@ const Header: React.FC<HeaderProps> = ({ theme, onThemeToggle }) => {
 
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div className={`md:hidden absolute top-full left-0 w-full shadow-md transition-colors duration-300 ${
+        <div className={`lg:hidden absolute top-full left-0 w-full shadow-md transition-colors duration-300 ${
           theme === 'dark' ? 'bg-gray-900' : 'bg-white'
         }`}>
           <ul className="py-4">
-            {['Home', 'About', 'Projects', 'Certifications', 'Contact'].map((item) => (
+            {['Home', 'About', 'Projects', 'Playground', 'Certifications', 'Contact'].map((item) => (
               <li key={item}>
                 <a
                   href={`#${item.toLowerCase()}`}
