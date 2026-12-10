@@ -30,7 +30,7 @@ const projectsData: ProjectData[] = [
     id: 3,
     title: "Focus Multi Agro Website",
     description: "Bilingual English and Nepali website for an agriculture company in Butwal. Six service pages (moringa, floriculture, watermelon, soil testing, farmer training, agro inputs), a farming guides blog, a filterable photo gallery with lightbox, a before-and-after harvest slider and a spam-protected contact form. Built with Next.js as a fast static site.",
-    image: "/projects/focus-agro.jpg",
+    image: "/projects/focus-agro-gallery.jpg",
     technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
     note: "Client website, not launched yet"
   },
