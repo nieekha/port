@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { LayoutGrid, LayoutList } from 'lucide-react';
 
 export type CardView = 'grid' | 'list';
@@ -13,17 +13,27 @@ const readView = (): CardView => {
   }
 };
 
-/** Grid or list layout for the card pages. One choice is shared by every page and remembered between visits. */
+/**
+ * Grid or list layout for the card pages. One choice is shared by every page and remembered
+ * between visits. It starts as 'grid', the layout the pages are saved in at build time, and
+ * switches to the visitor's saved choice once the page is running.
+ */
 export const useCardView = () => {
-  const [view, setView] = useState<CardView>(readView);
+  const [view, setViewState] = useState<CardView>('grid');
 
   useEffect(() => {
+    const saved = readView();
+    if (saved !== 'grid') setViewState(saved);
+  }, []);
+
+  const setView = useCallback((next: CardView) => {
+    setViewState(next);
     try {
-      localStorage.setItem(STORAGE_KEY, view);
+      localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Storage can be unavailable (private mode); the choice then lasts for this page only
     }
-  }, [view]);
+  }, []);
 
   return [view, setView] as const;
 };

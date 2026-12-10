@@ -5,6 +5,10 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
    base: '/',
   plugins: [react()],
+  // Bundle the icon library into the build-time renderer (scripts/prerender.mjs)
+  ssr: {
+    noExternal: ['lucide-react'],
+  },
   optimizeDeps: {
     exclude: ['lucide-react'],
     

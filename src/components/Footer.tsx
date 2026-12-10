@@ -45,7 +45,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
             >
               main.<span className="text-blue-400">tsx</span>
             </button>
-            <p className="mt-2 text-gray-400">
+            <p className="mt-2 text-gray-400" suppressHydrationWarning>
               © {new Date().getFullYear()}  Unauthorized cloning may cause bugs.
             </p>
           </div>

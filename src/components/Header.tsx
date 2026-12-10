@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
-import { Link, usePath } from '../router';
+import { Link, normalizePath, usePath } from '../router';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Playground', to: '/playground' },
-  { label: 'Certifications', to: '/certifications' },
+  { label: 'Projects', to: '/projects/' },
+  { label: 'Playground', to: '/playground/' },
+  { label: 'Certifications', to: '/certifications/' },
   { label: 'Contact', to: '/#contact' }
 ];
 
@@ -33,7 +33,7 @@ const Header: React.FC<HeaderProps> = ({ theme, onThemeToggle }) => {
   }, []);
 
   const path = usePath();
-  const isActive = (to: string) => to === path;
+  const isActive = (to: string) => !to.includes('#') && normalizePath(to) === path;
   const closeMenu = () => setIsMenuOpen(false);
 
   const toggleMenu = () => {

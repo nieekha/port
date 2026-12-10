@@ -76,9 +76,9 @@ const Playground: React.FC<PlaygroundProps> = ({ theme }) => {
       <div className="max-w-6xl mx-auto">
         <div className="flex items-start justify-between gap-6 mb-12">
           <div>
-            <h2 className={`text-3xl font-bold mb-3 ${dark ? 'text-white' : 'text-gray-900'}`}>
+            <h1 className={`text-3xl font-bold mb-3 ${dark ? 'text-white' : 'text-gray-900'}`}>
               Playground
-            </h2>
+            </h1>
             <p className={`${dark ? 'text-gray-300' : 'text-gray-600'} max-w-2xl`}>
               Browser games and experiments I built from tutorials to learn game loops, canvas animation and CSS 3D.
               They all run in the browser, so you can play them right now.
@@ -116,7 +116,7 @@ const Playground: React.FC<PlaygroundProps> = ({ theme }) => {
                 />
               </a>
               <div className={`p-6 flex-1 flex flex-col ${list ? 'md:p-0' : ''}`}>
-                <h3 className={`text-xl font-bold mb-2 ${dark ? 'text-white' : 'text-gray-900'}`}>{game.title}</h3>
+                <h2 className={`text-xl font-bold mb-2 ${dark ? 'text-white' : 'text-gray-900'}`}>{game.title}</h2>
                 <p className={`${dark ? 'text-gray-300' : 'text-gray-600'} mb-4`}>{game.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {game.technologies.map((tech) => (

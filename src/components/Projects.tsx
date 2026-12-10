@@ -36,9 +36,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, theme, view }) => {
         } opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
       </div>
       <div className={`p-6 flex-1 flex flex-col ${list ? 'md:p-0' : ''}`}>
-        <h3 className={`text-xl font-bold mb-2 group-hover:text-blue-600 transition-colors duration-300 ${
+        <h2 className={`text-xl font-bold mb-2 group-hover:text-blue-600 transition-colors duration-300 ${
           theme === 'dark' ? 'text-white' : 'text-gray-900'
-        }`}>{project.title}</h3>
+        }`}>{project.title}</h2>
         <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} mb-4`}>{project.description}</p>
         <div className="flex flex-wrap gap-2 mb-4">
           {project.technologies.map((tech, index) => (
@@ -107,9 +107,9 @@ const Projects: React.FC<ProjectsProps> = ({ theme }) => {
       <div className="max-w-6xl mx-auto">
         <div className="flex items-start justify-between gap-6 mb-12">
           <div>
-            <h2 className={`text-3xl font-bold mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+            <h1 className={`text-3xl font-bold mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
               My Projects
-            </h2>
+            </h1>
             <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} max-w-2xl`}>
               Real work I've built and shipped: company and NGO websites, online stores, AI projects and a web app for a family.
             </p>

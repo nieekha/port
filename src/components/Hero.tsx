@@ -14,38 +14,10 @@ const Hero: React.FC<HeroProps> = ({ theme }) => {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    // Initial animation
+    // The entrance animation is CSS (animate-hero-in), so it also plays on the saved HTML
+    // before the app has loaded
     const title = titleRef.current;
     const subtitle = subtitleRef.current;
-    const cta = ctaRef.current;
-
-    if (title && subtitle && cta) {
-      title.style.opacity = '0';
-      subtitle.style.opacity = '0';
-      cta.style.opacity = '0';
-      
-      title.style.transform = 'translateY(20px)';
-      subtitle.style.transform = 'translateY(20px)';
-      cta.style.transform = 'translateY(20px)';
-      
-      setTimeout(() => {
-        title.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-        title.style.opacity = '1';
-        title.style.transform = 'translateY(0)';
-        
-        setTimeout(() => {
-          subtitle.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-          subtitle.style.opacity = '1';
-          subtitle.style.transform = 'translateY(0)';
-          
-          setTimeout(() => {
-            cta.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-            cta.style.opacity = '1';
-            cta.style.transform = 'translateY(0)';
-          }, 200);
-        }, 200);
-      }, 100);
-    }
 
     // Parallax scroll effect
     const handleScroll = () => {
@@ -78,7 +50,8 @@ const Hero: React.FC<HeroProps> = ({ theme }) => {
         <DistanceBadge theme={theme} />
         <h1 
           ref={titleRef}
-          className={`text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 transform will-change-transform ${
+          style={{ animationDelay: '100ms' }}
+          className={`text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 transform will-change-transform motion-safe:animate-hero-in ${
             theme === 'dark' ? 'text-white' : 'text-gray-900'
           }`}
         >
@@ -86,7 +59,8 @@ const Hero: React.FC<HeroProps> = ({ theme }) => {
         </h1>
         <p 
           ref={subtitleRef}
-          className={`text-xl md:text-2xl mb-10 max-w-l mx-auto leading-relaxed transform will-change-transform ${
+          style={{ animationDelay: '300ms' }}
+          className={`text-xl md:text-2xl mb-10 max-w-l mx-auto leading-relaxed transform will-change-transform motion-safe:animate-hero-in ${
             theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
           }`}
         >
@@ -94,10 +68,11 @@ const Hero: React.FC<HeroProps> = ({ theme }) => {
         </p>
         <div 
           ref={ctaRef} 
-          className="flex flex-col sm:flex-row justify-center gap-4"
+          style={{ animationDelay: '500ms' }}
+          className="flex flex-col sm:flex-row justify-center gap-4 motion-safe:animate-hero-in"
         >
           <Link
-            to="/projects"
+            to="/projects/"
             className={`px-8 py-4 rounded-lg font-medium flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1 ${
               theme === 'dark'
                 ? 'bg-blue-600 text-white hover:bg-blue-700'

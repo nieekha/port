@@ -4,9 +4,16 @@ import React, { useEffect, useState } from 'react';
 
 const NAVIGATE_EVENT = 'app:navigate';
 
-const normalize = (path: string) => (path.length > 1 ? path.replace(/\/+$/, '') : path) || '/';
+export const normalizePath = (path: string) => (path.length > 1 ? path.replace(/\/+$/, '') : path) || '/';
 
-export const currentPath = () => normalize(window.location.pathname);
+// Pages are also rendered to HTML at build time (scripts/prerender.mjs), where there is no window
+let serverPath = '/';
+export const setServerPath = (path: string) => {
+  serverPath = normalizePath(path);
+};
+
+export const currentPath = () =>
+  typeof window === 'undefined' ? serverPath : normalizePath(window.location.pathname);
 
 export const scrollToHash = (hash: string, smooth: boolean) => {
   const id = hash.replace(/^#/, '');
@@ -18,7 +25,7 @@ export const scrollToHash = (hash: string, smooth: boolean) => {
 /** Go to "/path" or "/path#section" without reloading the page. */
 export const navigate = (to: string) => {
   const url = new URL(to, window.location.origin);
-  const samePage = normalize(url.pathname) === currentPath();
+  const samePage = normalizePath(url.pathname) === currentPath();
 
   if (samePage) {
     if (url.hash) {

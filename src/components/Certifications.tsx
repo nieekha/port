@@ -17,6 +17,9 @@ const Certifications: React.FC<CertificationsProps> = ({ theme, showAll = false 
   // The homepage always shows the grid; only the full page can switch layouts
   const view: CardView = showAll ? storedView : 'grid';
   const listView = view === 'list';
+  // The full page's main heading; a section heading on the homepage
+  const Heading = showAll ? 'h1' : 'h2';
+  const CardHeading = showAll ? 'h2' : 'h3';
 
   return (
     <section id="certifications" className={`py-24 px-6 lg:px-12 transition-colors duration-300 ${
@@ -25,9 +28,9 @@ const Certifications: React.FC<CertificationsProps> = ({ theme, showAll = false 
       <div className="max-w-6xl mx-auto">
         <div className="flex items-start justify-between gap-6 mb-12">
           <div>
-            <h2 className={`text-3xl font-bold mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+            <Heading className={`text-3xl font-bold mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
               Certifications
-            </h2>
+            </Heading>
             <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} max-w-2xl`}>
               {showAll
                 ? 'Every course and training program I\'ve completed, from AI and cloud to web, mobile and hardware.'
@@ -60,9 +63,9 @@ const Certifications: React.FC<CertificationsProps> = ({ theme, showAll = false 
               </div>
               <div className={`min-w-0 flex-1 flex flex-col ${listView ? 'lg:flex-row lg:items-center lg:gap-8' : ''}`}>
                 <div className={`min-w-0 ${listView ? 'lg:flex-1' : ''}`}>
-                <h3 className={`text-lg font-bold mb-1 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+                <CardHeading className={`text-lg font-bold mb-1 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
                   {cert.title}
-                </h3>
+                </CardHeading>
                 <p className={`text-sm mb-3 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
                   {cert.issuer} · {cert.date}
                   {cert.detail && <> · {cert.detail}</>}
@@ -109,7 +112,7 @@ const Certifications: React.FC<CertificationsProps> = ({ theme, showAll = false 
         {!showAll && hiddenCount > 0 && (
           <div className="mt-10">
             <Link
-              to="/certifications"
+              to="/certifications/"
               className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:-translate-y-1 ${
                 theme === 'dark'
                   ? 'border border-gray-700 text-gray-200 hover:border-blue-400 hover:text-blue-400'

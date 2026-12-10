@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/fav.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Crafted by Nitesh</title>
+    <title>Nitesh Panthi | Full-Stack Web Developer in Kathmandu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -36,24 +36,33 @@
       #root {
         min-height: 100vh;
       }
+
+      .render-pending #root {
+        visibility: hidden;
+      }
     </style>
+    <script>
+      // Pages are saved as HTML in the light theme with the grid layout. Apply the visitor's
+      // theme now, and if their theme or layout differs, hide the page until the app has
+      // applied it, so dark-mode visitors don't see a flash of the light page.
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = localStorage.getItem('theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          var cardPage = /^\/(projects|playground|certifications)\/?$/.test(location.pathname);
+          root.setAttribute('data-theme', theme);
+          if (theme === 'dark' || (cardPage && localStorage.getItem('card-view') === 'list')) {
+            root.classList.add('render-pending');
+            // Never keep the page hidden for long if the app is slow or fails to load
+            setTimeout(function () { root.classList.remove('render-pending'); }, 4000);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      // Set initial theme before React loads
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const savedTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', savedTheme);
-
-      // Listen for system theme changes
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (!localStorage.getItem('theme')) {
-          const newTheme = e.matches ? 'dark' : 'light';
-          document.documentElement.setAttribute('data-theme', newTheme);
-        }
-      });
-    </script>
   </body>
 </html>
