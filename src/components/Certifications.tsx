@@ -21,8 +21,11 @@ const certifications: Certification[] = [
   },
   {
     title: 'Artificial Intelligence Fundamentals',
-    issuer: 'IBM',
-    date: 'Dec 2025'
+    issuer: 'IBM SkillsBuild',
+    date: 'Dec 2025',
+    skills: ['Machine Learning', 'NLP', 'Computer Vision', 'AI Ethics'],
+    credentialId: '52dec9ba-f27c-4bab-b096-c4453bfac439',
+    credentialUrl: 'https://www.credly.com/badges/52dec9ba-f27c-4bab-b096-c4453bfac439'
   },
   {
     title: 'AWS Blockchain Node Runners for BNB Chain',
