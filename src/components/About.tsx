@@ -70,7 +70,7 @@ const About: React.FC<AboutProps> = ({ theme }) => {
               When I'm not coding, you'll find me exploring design trends, contributing to open source, or sketching new interface ideas.
             </p>
             <a
-              href="/niteshcv2024.pdf"
+              href="/Nitesh_Panthi_CV.pdf"
               download="Nitesh_Panthi_CV.pdf"
               className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1 ${
                 theme === 'dark'

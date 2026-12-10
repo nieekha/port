@@ -22,7 +22,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, theme }) => {
       <div className="relative overflow-hidden h-60">
         <img 
           src={project.image} 
-          alt={project.title} 
+          alt={`Screenshot of ${project.title}`} 
+          loading="lazy" 
           className={`w-full h-full object-cover transition-transform duration-700 ${isHovered ? 'scale-105' : 'scale-100'}`}
         />
         <div className={`absolute inset-0 bg-gradient-to-b from-transparent ${
@@ -96,9 +97,9 @@ const Projects: React.FC<ProjectsProps> = ({ theme }) => {
           My Projects
         </h2>
         <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} mb-12 max-w-2xl`}>
-          A selection of my recent work across web applications, design systems, and interactive experiences.
+          Real work I've built and shipped: company websites, an online store and AI projects.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projectsData.map((project) => (
             <ProjectCard key={project.id} project={project} theme={theme} />
           ))}

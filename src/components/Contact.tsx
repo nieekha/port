@@ -53,7 +53,7 @@ const Contact: React.FC<ContactProps> = ({ theme }) => {
             
             <div className="space-y-4 mb-8">
               <a 
-                href="niteshpanthi798@gmail.com" 
+                href="mailto:niteshpanthi798@gmail.com" 
                 className={`flex items-center gap-3 transition-colors duration-300 ${
                   theme === 'dark' 
                     ? 'text-gray-300 hover:text-blue-400' 
@@ -103,7 +103,7 @@ const Contact: React.FC<ContactProps> = ({ theme }) => {
                 <span>linkedin.com/nitesh panthi</span>
               </a>
               <a 
-                href="https://https://www.facebook.com/electrify.nitesh/" 
+                href="https://www.facebook.com/electrify.nitesh/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className={`flex items-center gap-3 transition-colors duration-300 ${
