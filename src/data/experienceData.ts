@@ -9,16 +9,22 @@ export interface Experience {
   kind: 'work' | 'volunteer';
   /** Still doing it: the bubble is highlighted */
   current?: boolean;
-  description: string;
+  /** One paragraph, or several */
+  description: string | string[];
   links?: { label: string; href: string }[];
-  /** Client websites, listed under the description; href only when the site is live */
+  /** Labelled skill lines, e.g. { label: 'Frontend Engineering', text: '...' } */
+  stack?: { label: string; text: string }[];
+  /** Client projects, numbered under the description */
   clients?: {
     name: string;
-    href?: string;
-    /** The site's address or status, shown after the name */
-    note?: string;
+    /** The site, or for a site not yet live, where to preview it. Paths starting with / stay on this site */
+    link?: { label: string; href: string };
+    /** Shown instead of or beside the link, e.g. "Launching soon" */
+    status?: string;
     /** One line on who the client is */
     about: string;
+    /** What the work covered */
+    focus: string;
   }[];
 }
 
@@ -38,42 +44,63 @@ const experience: Experience[] = [
     ]
   },
   {
-    title: 'Freelance Web Developer',
-    org: 'Contract based',
+    title: 'Freelance Full-Stack Web Developer',
+    org: 'Independent Contractor',
     date: 'Ongoing',
     location: 'Remote',
     kind: 'work',
     current: true,
-    description:
-      "I design, build and publish websites for companies and organisations on contract, from UI/UX design to launch. I register clients' .com.np and .org.np domains through register.com.np, Nepal's official .np registry, and publish every site on Cloudflare.",
+    description: [
+      'I architect, engineer and deploy modern web experiences for businesses, organisations and emerging brands. My work spans the entire development lifecycle, from UI/UX design and frontend engineering to domain provisioning, infrastructure configuration and production deployment.',
+      'I handle end-to-end web development, transforming business requirements into responsive, performant and scalable digital platforms.'
+    ],
+    stack: [
+      { label: 'Frontend Engineering', text: 'Responsive UI development, modern web interfaces, component-driven architecture.' },
+      { label: 'Web Development', text: 'Full-stack development, e-commerce solutions, dynamic websites, content management.' },
+      {
+        label: 'Domain & DNS Management',
+        text: "Client domain registration and configuration through Nepal's official .np registry (register.com.np)."
+      },
+      {
+        label: 'Cloud Infrastructure',
+        text: 'Cloudflare-powered hosting, DNS configuration, SSL/TLS, deployment and performance optimisation.'
+      },
+      { label: 'UI/UX Engineering', text: 'User-centred design, interface architecture, responsive layouts and usability.' }
+    ],
     clients: [
       {
         name: 'Key Foods International Pvt. Ltd.',
-        href: 'https://keyfoods.com.np',
-        note: 'keyfoods.com.np',
-        about: 'An FMCG food import and export business in Anamnagar, Kathmandu, with over 6 brands and 50+ products.'
+        link: { label: 'keyfoods.com.np', href: 'https://keyfoods.com.np' },
+        about: 'FMCG import and export business based in Anamnagar, Kathmandu, representing 6+ brands and 50+ products.',
+        focus: 'Corporate web presence, product cataloguing and digital infrastructure.'
       },
       {
         name: 'Focus Multi Agro Concern and Research Pvt. Ltd.',
-        note: 'launching soon',
-        about: 'An agriculture company in Butwal: moringa and watermelon farming, floriculture, soil testing, farmer training and agro inputs.'
+        status: 'Launching soon',
+        link: { label: 'Preview', href: '/projects/' },
+        about:
+          'Agricultural enterprise based in Butwal, operating across moringa and watermelon cultivation, floriculture, soil testing, farmer training and agricultural inputs.',
+        focus: 'Corporate website and digital brand presence.'
       },
       {
         name: 'Mega Imperial Consultancy Services',
-        href: 'https://megaics.org.np/',
-        note: 'megaics.org.np',
-        about: 'A study-abroad consultancy in Butwal, placing students in universities in Australia, Canada, the UK, the USA, Finland, New Zealand and Dubai.'
+        link: { label: 'megaics.org.np', href: 'https://megaics.org.np/' },
+        about:
+          'International education consultancy based in Butwal, facilitating student placements across Australia, Canada, the UK, USA, Finland, New Zealand and Dubai.',
+        focus: 'Corporate website and international education service presentation.'
       },
       {
         name: 'Patients Rights Concern Nepal',
-        href: 'https://website-demo-1st-iteration.pages.dev',
-        note: 'first version',
-        about: "An NGO that defends patients' rights in Nepal."
+        status: 'First version',
+        link: { label: 'View site', href: 'https://website-demo-1st-iteration.pages.dev' },
+        about: "NGO dedicated to advocating and protecting patients' rights in Nepal.",
+        focus: 'Non-profit digital presence and information architecture.'
       },
       {
         name: 'Ojara Collection',
-        href: 'https://ojara-collection.nittrashzn.workers.dev/',
-        about: 'A clothing brand: online store with a product catalog, filters and a cart.'
+        link: { label: 'Visit store', href: 'https://ojara-collection.nittrashzn.workers.dev/' },
+        about: 'Fashion and clothing brand with an online shopping experience.',
+        focus: 'E-commerce development, product cataloguing, filtering systems and shopping cart functionality.'
       }
     ]
   },

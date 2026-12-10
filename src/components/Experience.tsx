@@ -1,6 +1,7 @@
 import React from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import experience from '../data/experienceData';
+import { Link } from '../router';
 
 interface ExperienceProps {
   theme: 'light' | 'dark';
@@ -9,6 +10,9 @@ interface ExperienceProps {
 const Experience: React.FC<ExperienceProps> = ({ theme }) => {
   const dark = theme === 'dark';
   const muted = dark ? 'text-gray-400' : 'text-gray-500';
+  const subheading = `mt-6 mb-3 text-xs font-semibold uppercase tracking-wider ${muted}`;
+  const bullet = `mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${dark ? 'bg-gray-500' : 'bg-gray-400'}`;
+  const linkClass = `inline-flex items-center gap-1 font-medium hover:underline ${dark ? 'text-blue-400' : 'text-blue-600'}`;
 
   return (
     <section
@@ -90,39 +94,72 @@ const Experience: React.FC<ExperienceProps> = ({ theme }) => {
                     {item.org}
                     {item.location && <> · {item.location}</>}
                   </p>
-                  <p className={`mt-3 leading-relaxed ${dark ? 'text-gray-300' : 'text-gray-600'}`}>{item.description}</p>
+                  {(Array.isArray(item.description) ? item.description : [item.description]).map((para) => (
+                    <p key={para.slice(0, 40)} className={`mt-3 leading-relaxed ${dark ? 'text-gray-300' : 'text-gray-600'}`}>
+                      {para}
+                    </p>
+                  ))}
 
-                  {item.clients && (
+                  {item.stack && (
                     <>
-                      <h3 className={`mt-5 mb-2 text-xs font-semibold uppercase tracking-wider ${muted}`}>
-                        Client websites
-                      </h3>
-                      <ul className="space-y-1">
-                        {item.clients.map((client) => (
-                          <li key={client.name} className="flex items-start gap-2.5 text-sm py-1">
-                            <span aria-hidden="true" className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${dark ? 'bg-gray-500' : 'bg-gray-400'}`} />
+                      <h3 className={subheading}>Technical stack &amp; infrastructure</h3>
+                      <ul className="space-y-2">
+                        {item.stack.map((row) => (
+                          <li key={row.label} className={`flex items-start gap-2.5 text-sm ${dark ? 'text-gray-300' : 'text-gray-600'}`}>
+                            <span aria-hidden="true" className={bullet} />
                             <span>
-                              {client.href ? (
-                                <a
-                                  href={client.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className={`inline-flex items-center gap-1.5 font-medium hover:underline ${
-                                    dark ? 'text-blue-400' : 'text-blue-600'
-                                  }`}
-                                >
-                                  {client.name}
-                                  <ExternalLink size={13} aria-hidden="true" />
-                                </a>
-                              ) : (
-                                <span className={`font-medium ${dark ? 'text-gray-200' : 'text-gray-800'}`}>{client.name}</span>
-                              )}
-                              {client.note && <span className={muted}> · {client.note}</span>}
-                              <span className={`block mt-0.5 ${dark ? 'text-gray-400' : 'text-gray-600'}`}>{client.about}</span>
+                              <span className={`font-semibold ${dark ? 'text-gray-100' : 'text-gray-800'}`}>{row.label}:</span> {row.text}
                             </span>
                           </li>
                         ))}
                       </ul>
+                    </>
+                  )}
+
+                  {item.clients && (
+                    <>
+                      <h3 className={subheading}>Selected client projects</h3>
+                      <ol className="space-y-4">
+                        {item.clients.map((client, n) => (
+                          <li key={client.name} className="flex items-start gap-3 text-sm">
+                            <span
+                              aria-hidden="true"
+                              className={`mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                                dark ? 'bg-gray-700 text-gray-300' : 'bg-blue-50 text-blue-700'
+                              }`}
+                            >
+                              {n + 1}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span className={`font-semibold ${dark ? 'text-gray-100' : 'text-gray-900'}`}>{client.name}</span>
+                                {client.status && (
+                                  <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${
+                                    dark ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-700'
+                                  }`}>
+                                    {client.status}
+                                  </span>
+                                )}
+                                {client.link && (client.link.href.startsWith('/') ? (
+                                  <Link to={client.link.href} className={linkClass}>
+                                    {client.link.label}
+                                    <ArrowRight size={13} aria-hidden="true" />
+                                  </Link>
+                                ) : (
+                                  <a href={client.link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                                    {client.link.label}
+                                    <ExternalLink size={13} aria-hidden="true" />
+                                  </a>
+                                ))}
+                              </p>
+                              <p className={`mt-1 ${dark ? 'text-gray-300' : 'text-gray-600'}`}>{client.about}</p>
+                              <p className={`mt-1 ${muted}`}>
+                                <span className="font-medium">Focus:</span> {client.focus}
+                              </p>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
                     </>
                   )}
 
