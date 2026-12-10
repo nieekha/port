@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import DistanceBadge from './DistanceBadge';
+import { Link } from '../router';
 
 interface HeroProps {
   theme: 'light' | 'dark';
@@ -65,40 +66,6 @@ const Hero: React.FC<HeroProps> = ({ theme }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    e.preventDefault();
-    const targetElement = document.getElementById(targetId);
-    
-    if (targetElement) {
-      const targetPosition = targetElement.offsetTop;
-      const startPosition = window.pageYOffset;
-      const distance = targetPosition - startPosition;
-      const duration = 1000;
-      let start: number | null = null;
-
-      const animation = (currentTime: number) => {
-        if (start === null) start = currentTime;
-        const timeElapsed = currentTime - start;
-        const progress = Math.min(timeElapsed / duration, 1);
-        
-        // Easing function
-        const easeInOutCubic = (t: number) => {
-          return t < 0.5
-            ? 4 * t * t * t
-            : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        };
-
-        window.scrollTo(0, startPosition + (distance * easeInOutCubic(progress)));
-
-        if (progress < 1) {
-          requestAnimationFrame(animation);
-        }
-      };
-
-      requestAnimationFrame(animation);
-    }
-  };
-
   return (
     <section 
       ref={sectionRef}
@@ -129,9 +96,8 @@ const Hero: React.FC<HeroProps> = ({ theme }) => {
           ref={ctaRef} 
           className="flex flex-col sm:flex-row justify-center gap-4"
         >
-          <a 
-            href="#projects" 
-            onClick={(e) => handleSmoothScroll(e, 'projects')}
+          <Link
+            to="/projects"
             className={`px-8 py-4 rounded-lg font-medium flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1 ${
               theme === 'dark'
                 ? 'bg-blue-600 text-white hover:bg-blue-700'
@@ -140,10 +106,9 @@ const Hero: React.FC<HeroProps> = ({ theme }) => {
           >
             View My Work
             <ArrowRight size={20} />
-          </a>
-          <a 
-            href="#contact" 
-            onClick={(e) => handleSmoothScroll(e, 'contact')}
+          </Link>
+          <Link
+            to="/#contact"
             className={`px-8 py-4 rounded-lg font-medium transition-all duration-300 transform hover:-translate-y-1 ${
               theme === 'dark'
                 ? 'border border-gray-700 hover:border-blue-400 hover:text-blue-400'
@@ -151,7 +116,7 @@ const Hero: React.FC<HeroProps> = ({ theme }) => {
             }`}
           >
             Get In Touch
-          </a>
+          </Link>
         </div>
       </div>
     </section>

@@ -1,5 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Link, usePath } from '../router';
+
+const NAV_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/#about' },
+  { label: 'Projects', to: '/projects' },
+  { label: 'Playground', to: '/playground' },
+  { label: 'Certifications', to: '/#certifications' },
+  { label: 'Contact', to: '/#contact' }
+];
 
 interface HeaderProps {
   theme: 'light' | 'dark';
@@ -23,39 +33,9 @@ const Header: React.FC<HeaderProps> = ({ theme, onThemeToggle }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    e.preventDefault();
-    const targetElement = document.getElementById(targetId);
-    
-    if (targetElement) {
-      const targetPosition = targetElement.offsetTop;
-      const startPosition = window.pageYOffset;
-      const distance = targetPosition - startPosition;
-      const duration = 1000;
-      let start: number | null = null;
-
-      const animation = (currentTime: number) => {
-        if (start === null) start = currentTime;
-        const timeElapsed = currentTime - start;
-        const progress = Math.min(timeElapsed / duration, 1);
-        
-        const easeInOutCubic = (t: number) => {
-          return t < 0.5
-            ? 4 * t * t * t
-            : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        };
-
-        window.scrollTo(0, startPosition + (distance * easeInOutCubic(progress)));
-
-        if (progress < 1) {
-          requestAnimationFrame(animation);
-        }
-      };
-
-      requestAnimationFrame(animation);
-    }
-    setIsMenuOpen(false);
-  };
+  const path = usePath();
+  const isActive = (to: string) => to === path;
+  const closeMenu = () => setIsMenuOpen(false);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -104,29 +84,31 @@ const Header: React.FC<HeaderProps> = ({ theme, onThemeToggle }) => {
       }`}
     >
       <div className="container mx-auto px-6 lg:px-12 flex justify-between items-center">
-        <a 
-          href="#home"
-          onClick={(e) => handleSmoothScroll(e, 'home')}
+        <Link
+          to="/"
+          onClick={closeMenu}
           className={`text-xl font-bold tracking-tight transition-colors duration-300 ${
             theme === 'dark' ? 'text-white hover:text-blue-400' : 'text-gray-900 hover:text-blue-600'
           }`}
         >
           main.<span className={theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}>tsx</span>
-        </a>
+        </Link>
 
         <nav className="hidden lg:flex items-center space-x-8">
           <ul className="flex space-x-8">
-            {['Home', 'About', 'Projects', 'Playground', 'Certifications', 'Contact'].map((item) => (
-              <li key={item}>
-                <a
-                  href={`#${item.toLowerCase()}`}
-                  onClick={(e) => handleSmoothScroll(e, item.toLowerCase())}
+            {NAV_ITEMS.map((item) => (
+              <li key={item.label}>
+                <Link
+                  to={item.to}
+                  aria-current={isActive(item.to) ? 'page' : undefined}
                   className={`${
-                    theme === 'dark' ? 'text-gray-300 hover:text-blue-400' : 'text-gray-700 hover:text-blue-600'
-                  } transition-all duration-300 relative after:content-[''] after:absolute after:left-0 after:bottom-[-4px] after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full`}
+                    isActive(item.to)
+                      ? theme === 'dark' ? 'text-blue-400 after:w-full' : 'text-blue-600 after:w-full'
+                      : theme === 'dark' ? 'text-gray-300 hover:text-blue-400 after:w-0' : 'text-gray-700 hover:text-blue-600 after:w-0'
+                  } transition-all duration-300 relative after:content-[''] after:absolute after:left-0 after:bottom-[-4px] after:h-[2px] after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full`}
                 >
-                  {item}
-                </a>
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -153,19 +135,22 @@ const Header: React.FC<HeaderProps> = ({ theme, onThemeToggle }) => {
           theme === 'dark' ? 'bg-gray-900' : 'bg-white'
         }`}>
           <ul className="py-4">
-            {['Home', 'About', 'Projects', 'Playground', 'Certifications', 'Contact'].map((item) => (
-              <li key={item}>
-                <a
-                  href={`#${item.toLowerCase()}`}
-                  onClick={(e) => handleSmoothScroll(e, item.toLowerCase())}
+            {NAV_ITEMS.map((item) => (
+              <li key={item.label}>
+                <Link
+                  to={item.to}
+                  onClick={closeMenu}
+                  aria-current={isActive(item.to) ? 'page' : undefined}
                   className={`block py-3 px-6 transition-all duration-300 ${
-                    theme === 'dark'
-                      ? 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
-                      : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50'
+                    isActive(item.to)
+                      ? theme === 'dark' ? 'text-blue-400 bg-gray-800' : 'text-blue-600 bg-gray-50'
+                      : theme === 'dark'
+                        ? 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
+                        : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50'
                   }`}
                 >
-                  {item}
-                </a>
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
