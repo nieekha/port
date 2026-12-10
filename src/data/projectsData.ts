@@ -13,17 +13,17 @@ const projectsData: ProjectData[] = [
   {
     id: 1,
     title: "Key Foods International Website",
-    description: "Designed, built and deployed the company website from scratch: 9 food brands and a catalog of nearly 60 products, with structured data for SEO. I maintain and update it.",
+    description: "Designed, built and deployed the company website from scratch: 9 food brands and a catalog of nearly 60 products. I maintain and update it.",
     image: "/projects/keyfoods.jpg",
-    technologies: ["Next.js", "React", "SEO", "Structured data"],
+    technologies: ["Next.js", "React", "Responsive design"],
     liveUrl: "https://keyfoods.com.np"
   },
   {
     id: 2,
     title: "Focus Multi Agro Website",
-    description: "Bilingual English and Nepali website for an agriculture company in Butwal. Six service pages (moringa, floriculture, watermelon, soil testing, farmer training, agro inputs), a farming guides blog, a filterable photo gallery with lightbox, a before-and-after harvest slider and a spam-protected contact form. Static Next.js export with hreflang, sitemap and structured data for SEO.",
+    description: "Bilingual English and Nepali website for an agriculture company in Butwal. Six service pages (moringa, floriculture, watermelon, soil testing, farmer training, agro inputs), a farming guides blog, a filterable photo gallery with lightbox, a before-and-after harvest slider and a spam-protected contact form. Built with Next.js as a fast static site.",
     image: "/projects/focus-agro.jpg",
-    technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript", "SEO"],
+    technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
     note: "Client website, not launched yet"
   },
   {
