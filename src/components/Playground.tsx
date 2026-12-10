@@ -1,5 +1,6 @@
 import React from 'react';
 import { Gamepad2, Github } from 'lucide-react';
+import ViewToggle, { useCardView } from './ViewToggle';
 
 interface Game {
   title: string;
@@ -65,24 +66,36 @@ interface PlaygroundProps {
 
 const Playground: React.FC<PlaygroundProps> = ({ theme }) => {
   const dark = theme === 'dark';
+  const [view, setView] = useCardView();
+  const list = view === 'list';
 
   return (
     <section id="playground" className={`py-24 px-6 lg:px-12 transition-colors duration-300 ${
       dark ? 'bg-gray-900' : 'bg-white'
     }`}>
       <div className="max-w-6xl mx-auto">
-        <h2 className={`text-3xl font-bold mb-3 ${dark ? 'text-white' : 'text-gray-900'}`}>
-          Playground
-        </h2>
-        <p className={`${dark ? 'text-gray-300' : 'text-gray-600'} mb-12 max-w-2xl`}>
-          Browser games and experiments I built from tutorials to learn game loops, canvas animation and CSS 3D.
-          They all run in the browser, so you can play them right now.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 md:auto-rows-fr gap-8">
+        <div className="flex items-start justify-between gap-6 mb-12">
+          <div>
+            <h2 className={`text-3xl font-bold mb-3 ${dark ? 'text-white' : 'text-gray-900'}`}>
+              Playground
+            </h2>
+            <p className={`${dark ? 'text-gray-300' : 'text-gray-600'} max-w-2xl`}>
+              Browser games and experiments I built from tutorials to learn game loops, canvas animation and CSS 3D.
+              They all run in the browser, so you can play them right now.
+            </p>
+          </div>
+          <ViewToggle theme={theme} view={view} onChange={setView} />
+        </div>
+        <div
+          key={view}
+          className={`grid grid-cols-1 gap-8 motion-safe:animate-view-in ${list ? 'lg:auto-rows-fr' : 'md:grid-cols-2 md:auto-rows-fr'}`}
+        >
           {games.map((game) => (
             <article
               key={game.title}
-              className={`group h-full flex flex-col rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl ${
+              className={`group h-full flex flex-col rounded-lg overflow-hidden transition duration-300 hover:shadow-xl ${
+                list ? 'md:flex-row md:gap-6 md:p-6' : ''
+              } ${
                 dark ? 'bg-gray-800' : 'bg-gray-50'
               }`}
             >
@@ -90,17 +103,19 @@ const Playground: React.FC<PlaygroundProps> = ({ theme }) => {
                 href={game.playUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block relative overflow-hidden h-52 shrink-0 bg-black"
+                className={`block relative overflow-hidden h-52 shrink-0 bg-black ${
+                  list ? 'md:h-auto md:w-64 lg:w-80 md:aspect-[16/10] md:self-start md:rounded-md' : ''
+                }`}
                 aria-label={`Play ${game.title}`}
               >
                 <img
                   src={game.image}
                   alt={`Screenshot of ${game.title}`}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </a>
-              <div className="p-6 flex-1 flex flex-col">
+              <div className={`p-6 flex-1 flex flex-col ${list ? 'md:p-0' : ''}`}>
                 <h3 className={`text-xl font-bold mb-2 ${dark ? 'text-white' : 'text-gray-900'}`}>{game.title}</h3>
                 <p className={`${dark ? 'text-gray-300' : 'text-gray-600'} mb-4`}>{game.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
