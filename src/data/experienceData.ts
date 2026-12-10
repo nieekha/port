@@ -150,12 +150,45 @@ const experience: Experience[] = [
   },
   {
     title: 'Assistant Engineer',
-    org: 'Dept. of Hydrology and Meteorology, Government of Nepal',
+    org: 'Department of Hydrology and Meteorology (DHM), Government of Nepal',
     date: 'Contract',
     location: 'Kathmandu, Nepal',
     kind: 'work',
-    description:
-      'Helped develop and maintain a real-time system that collects and manages national weather and river data, supporting the lead engineer with testing, fixes and updates.'
+    description: [
+      'Contributed to the development, field deployment, testing and maintenance of a real-time, IoT-based hydrological monitoring and flood early-warning system.',
+      'The system integrated field-installed sensors to collect live river-level data, monitor predefined danger thresholds and automatically trigger SMS alerts when potentially hazardous water levels were detected.'
+    ],
+    stackTitle: 'Key responsibilities & contributions',
+    stack: [
+      {
+        label: 'Field Instrumentation & Sensor Calibration',
+        text: 'Participated in on-site sensor calibration and configuration to ensure accurate environmental data acquisition.'
+      },
+      {
+        label: 'IoT & Data Acquisition',
+        text: 'Supported the deployment and validation of sensor-based monitoring infrastructure for real-time river-level data collection.'
+      },
+      {
+        label: 'Automated Early-Warning Systems',
+        text: 'Supported a threshold-based alerting system that automatically generated SMS notifications when river levels exceeded predefined danger limits.'
+      },
+      {
+        label: 'System Testing & Validation',
+        text: 'Assisted in testing sensor readings, troubleshooting technical issues and validating system functionality.'
+      },
+      { label: 'Software Maintenance', text: 'Supported application updates, debugging and ongoing system maintenance.' },
+      {
+        label: 'Technical Collaboration',
+        text: 'Worked alongside the lead engineer on field operations, system improvements and technical troubleshooting.'
+      }
+    ],
+    tags: {
+      title: 'Core domains',
+      items: [
+        'Internet of Things (IoT)', 'Sensor Calibration', 'Field Instrumentation', 'Real-Time Data Acquisition',
+        'Environmental Monitoring', 'Automated SMS Alerting', 'Flood Early-Warning Systems'
+      ]
+    }
   },
   {
     title: 'Marketing Lead (Core Committee)',
