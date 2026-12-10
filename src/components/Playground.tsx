@@ -78,11 +78,11 @@ const Playground: React.FC<PlaygroundProps> = ({ theme }) => {
           Browser games and experiments I built from tutorials to learn game loops, canvas animation and CSS 3D.
           They all run in the browser, so you can play them right now.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 md:auto-rows-fr gap-8">
           {games.map((game) => (
             <article
               key={game.title}
-              className={`group rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl ${
+              className={`group h-full flex flex-col rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl ${
                 dark ? 'bg-gray-800' : 'bg-gray-50'
               }`}
             >
@@ -90,7 +90,7 @@ const Playground: React.FC<PlaygroundProps> = ({ theme }) => {
                 href={game.playUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block relative overflow-hidden h-52 bg-black"
+                className="block relative overflow-hidden h-52 shrink-0 bg-black"
                 aria-label={`Play ${game.title}`}
               >
                 <img
@@ -100,7 +100,7 @@ const Playground: React.FC<PlaygroundProps> = ({ theme }) => {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </a>
-              <div className="p-6">
+              <div className="p-6 flex-1 flex flex-col">
                 <h3 className={`text-xl font-bold mb-2 ${dark ? 'text-white' : 'text-gray-900'}`}>{game.title}</h3>
                 <p className={`${dark ? 'text-gray-300' : 'text-gray-600'} mb-4`}>{game.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
@@ -112,6 +112,7 @@ const Playground: React.FC<PlaygroundProps> = ({ theme }) => {
                     </span>
                   ))}
                 </div>
+                <div className="mt-auto">
                 <p className={`text-sm mb-1 ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
                   <span className="font-medium">Controls:</span> {game.controls}
                 </p>
@@ -149,6 +150,7 @@ const Playground: React.FC<PlaygroundProps> = ({ theme }) => {
                     <span>Code</span>
                     <Github size={16} aria-hidden="true" />
                   </a>
+                </div>
                 </div>
               </div>
             </article>

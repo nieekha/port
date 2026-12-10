@@ -13,13 +13,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, theme }) => {
 
   return (
     <div 
-      className={`group rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl ${
+      className={`group h-full flex flex-col rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl ${
         theme === 'dark' ? 'bg-gray-800' : 'bg-white'
       }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative overflow-hidden h-60">
+      <div className="relative overflow-hidden h-60 shrink-0">
         <img 
           src={project.image} 
           alt={`Screenshot of ${project.title}`} 
@@ -30,7 +30,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, theme }) => {
           theme === 'dark' ? 'to-gray-900/80' : 'to-gray-900/70'
         } opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
       </div>
-      <div className="p-6">
+      <div className="p-6 flex-1 flex flex-col">
         <h3 className={`text-xl font-bold mb-2 group-hover:text-blue-600 transition-colors duration-300 ${
           theme === 'dark' ? 'text-white' : 'text-gray-900'
         }`}>{project.title}</h3>
@@ -46,7 +46,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, theme }) => {
             </span>
           ))}
         </div>
-        <div className="flex gap-4">
+        <div className="flex gap-4 mt-auto">
           {project.note && !project.liveUrl && !project.githubUrl && (
             <span className={`text-sm italic ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
               {project.note}
@@ -104,7 +104,7 @@ const Projects: React.FC<ProjectsProps> = ({ theme }) => {
         <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} mb-12 max-w-2xl`}>
           Real work I've built and shipped: company and NGO websites, online stores, AI projects and a web app for a family.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 md:auto-rows-fr gap-8">
           {projectsData.map((project) => (
             <ProjectCard key={project.id} project={project} theme={theme} />
           ))}
