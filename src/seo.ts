@@ -25,7 +25,7 @@ export const PAGES: PageMeta[] = [
     urlPath: '/experience/',
     title: 'Experience | Nitesh Panthi, Full-Stack Web Developer',
     description:
-      'My work as a web developer: lead tech engineer at Mr Bio, lead web developer at Focus Multi Agro, freelance websites, a government contract and volunteering.'
+      'My work as a web developer: lead tech engineer at Mr Bio, contract websites for Key Foods, Focus Multi Agro and Mega ICS, a government contract and volunteering.'
   },
   {
     route: '/projects',

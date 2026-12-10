@@ -56,6 +56,7 @@ const projectsData: ProjectData[] = [
     description: "Storefront for a clothing brand: product catalog, shop filters with search and sort, product pages and a slide-over cart. Deployed on Cloudflare Workers.",
     image: "/projects/ojara.jpg",
     technologies: ["React", "Vite", "Tailwind CSS", "Cloudflare"],
+    liveUrl: "https://ojara-collection.nittrashzn.workers.dev/",
     githubUrl: "https://github.com/nieekha/ojara-collection"
   },
   {

@@ -68,7 +68,8 @@ const Experience: React.FC<ExperienceProps> = ({ theme }) => {
                 <article className={`rounded-lg p-6 transition-colors duration-300 ${dark ? 'bg-gray-800' : 'bg-white shadow-sm'}`}>
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span className={`text-sm font-semibold ${dark ? 'text-blue-400' : 'text-blue-600'}`}>{item.date}</span>
-                    {item.current && (
+                    {/* "Ongoing" already says it, so the tag only follows date ranges */}
+                    {item.current && item.date.endsWith('Present') && (
                       <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${
                         dark ? 'bg-green-900/50 text-green-300' : 'bg-green-100 text-green-800'
                       }`}>
@@ -90,6 +91,39 @@ const Experience: React.FC<ExperienceProps> = ({ theme }) => {
                     {item.location && <> · {item.location}</>}
                   </p>
                   <p className={`mt-3 leading-relaxed ${dark ? 'text-gray-300' : 'text-gray-600'}`}>{item.description}</p>
+
+                  {item.clients && (
+                    <>
+                      <h3 className={`mt-5 mb-2 text-xs font-semibold uppercase tracking-wider ${muted}`}>
+                        Client websites
+                      </h3>
+                      <ul className="space-y-1.5">
+                        {item.clients.map((client) => (
+                          <li key={client.name} className="flex items-start gap-2.5 text-sm">
+                            <span aria-hidden="true" className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${dark ? 'bg-gray-500' : 'bg-gray-400'}`} />
+                            <span>
+                              {client.href ? (
+                                <a
+                                  href={client.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className={`inline-flex items-center gap-1.5 font-medium hover:underline ${
+                                    dark ? 'text-blue-400' : 'text-blue-600'
+                                  }`}
+                                >
+                                  {client.name}
+                                  <ExternalLink size={13} aria-hidden="true" />
+                                </a>
+                              ) : (
+                                <span className={`font-medium ${dark ? 'text-gray-200' : 'text-gray-800'}`}>{client.name}</span>
+                              )}
+                              {client.note && <span className={muted}> · {client.note}</span>}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
 
                   {item.links && (
                     <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">

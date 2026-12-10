@@ -11,19 +11,11 @@ export interface Experience {
   current?: boolean;
   description: string;
   links?: { label: string; href: string }[];
+  /** Client websites, listed under the description; href only when the site is live */
+  clients?: { name: string; href?: string; note?: string }[];
 }
 
 const experience: Experience[] = [
-  {
-    title: 'Lead Web Developer',
-    org: 'Focus Multi Agro Concern and Research Pvt. Ltd.',
-    date: 'Jun 2026 – Present',
-    location: 'Remote',
-    kind: 'work',
-    current: true,
-    description:
-      'Leading the design and development of a responsive website for an agricultural business and research company, with custom UI/UX that makes information easy to find.'
-  },
   {
     title: 'Lead Tech Engineer',
     org: 'Mr Bio (Key Foods International)',
@@ -36,6 +28,23 @@ const experience: Experience[] = [
     links: [
       { label: 'keyfoods.com.np', href: 'https://keyfoods.com.np' },
       { label: 'mrbionp.com', href: 'https://mrbionp.com' }
+    ]
+  },
+  {
+    title: 'Freelance Web Developer',
+    org: 'Contract based',
+    date: 'Ongoing',
+    location: 'Remote',
+    kind: 'work',
+    current: true,
+    description:
+      'I design, build and publish websites for companies and organisations on contract, from UI/UX design and development to hosting and domain setup.',
+    clients: [
+      { name: 'Key Foods International Pvt. Ltd.', href: 'https://keyfoods.com.np' },
+      { name: 'Focus Multi Agro Concern and Research Pvt. Ltd.', note: 'launching soon' },
+      { name: 'Mega ICS', href: 'https://megaics.org.np/' },
+      { name: 'Patients Rights Concern Nepal', href: 'https://website-demo-1st-iteration.pages.dev', note: 'first version' },
+      { name: 'Ojara Collection', href: 'https://ojara-collection.nittrashzn.workers.dev/' }
     ]
   },
   {
@@ -53,16 +62,6 @@ const experience: Experience[] = [
     kind: 'volunteer',
     description:
       'Supervised technical demo projects and organised software events including the Software Competition and Code Wars, coordinating the sub-committees.'
-  },
-  {
-    title: 'Freelance Web Developer',
-    org: 'Self-employed',
-    date: 'Freelance',
-    location: 'Remote',
-    kind: 'work',
-    description:
-      'Designed, built and published websites end to end, including megaics.org and the website for the NGO Patients Rights Concern Nepal, from design to hosting and domain setup.',
-    links: [{ label: 'Patients Rights Concern Nepal', href: 'https://website-demo-1st-iteration.pages.dev' }]
   },
   {
     title: 'Assistant Engineer',
