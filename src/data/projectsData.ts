@@ -20,6 +20,14 @@ const projectsData: ProjectData[] = [
   },
   {
     id: 2,
+    title: "Mr Bio Online Store",
+    description: "The company's e-commerce store. The agency Moonlight Creatives Nepal started it; when it was handed over to Key Foods, I took it on, made the changes needed to get it running, hosted it and loaded the products. Customers browse 45 products, order from a cart, see their order history and pay with Fonepay or cash on delivery. Staff run it from an admin panel.",
+    image: "/projects/mrbio-store.jpg",
+    technologies: ["React", "Material UI", "Node.js & Express", "Fonepay"],
+    liveUrl: "https://mrbionp.com"
+  },
+  {
+    id: 3,
     title: "Focus Multi Agro Website",
     description: "Bilingual English and Nepali website for an agriculture company in Butwal. Six service pages (moringa, floriculture, watermelon, soil testing, farmer training, agro inputs), a farming guides blog, a filterable photo gallery with lightbox, a before-and-after harvest slider and a spam-protected contact form. Built with Next.js as a fast static site.",
     image: "/projects/focus-agro.jpg",
@@ -27,7 +35,7 @@ const projectsData: ProjectData[] = [
     note: "Client website, not launched yet"
   },
   {
-    id: 3,
+    id: 4,
     title: "Football Highlights Generator",
     description: "Finds goals in football match video with two YOLO models (ball and goalposts) and cuts the moments before and after each goal into a highlight reel. Team project.",
     image: "/projects/football-highlights.jpg",
@@ -35,7 +43,7 @@ const projectsData: ProjectData[] = [
     githubUrl: "https://github.com/nieekha/football-highlights-generator"
   },
   {
-    id: 4,
+    id: 5,
     title: "Ojara Collection Online Store",
     description: "Storefront for a clothing brand: product catalog, shop filters with search and sort, product pages and a slide-over cart. Deployed on Cloudflare Workers.",
     image: "/projects/ojara.jpg",
@@ -43,7 +51,7 @@ const projectsData: ProjectData[] = [
     githubUrl: "https://github.com/nieekha/ojara-collection"
   },
   {
-    id: 5,
+    id: 6,
     title: "Live Music Restaurant Recommender",
     description: "Django web app that recommends live music restaurants in Kathmandu using user-based collaborative filtering on ratings. Team project.",
     image: "/projects/lmrr.svg",
@@ -51,7 +59,7 @@ const projectsData: ProjectData[] = [
     githubUrl: "https://github.com/Tricch/LMRR"
   },
   {
-    id: 6,
+    id: 7,
     title: "Chores Quest",
     description: "A web app that turns household chores into a game for a family. Parents create quests with point values and approve them when they're done. Kids earn spendable points and permanent XP, level up every 200 XP, trade points for rewards in a shop and compete on a leaderboard. Separate parent and kid logins, each with their own dashboard.",
     image: "/projects/chores-quest.jpg",
