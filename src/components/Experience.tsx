@@ -102,13 +102,25 @@ const Experience: React.FC<ExperienceProps> = ({ theme }) => {
 
                   {item.stack && (
                     <>
-                      <h3 className={subheading}>Technical stack &amp; infrastructure</h3>
+                      <h3 className={subheading}>{item.stackTitle ?? 'Technical stack & infrastructure'}</h3>
                       <ul className="space-y-2">
                         {item.stack.map((row) => (
                           <li key={row.label} className={`flex items-start gap-2.5 text-sm ${dark ? 'text-gray-300' : 'text-gray-600'}`}>
                             <span aria-hidden="true" className={bullet} />
                             <span>
-                              <span className={`font-semibold ${dark ? 'text-gray-100' : 'text-gray-800'}`}>{row.label}:</span> {row.text}
+                              <span className={`font-semibold ${dark ? 'text-gray-100' : 'text-gray-800'}`}>{row.label}:</span>{' '}
+                              {row.link && row.text.includes(row.link.label) ? (
+                                <>
+                                  {row.text.slice(0, row.text.indexOf(row.link.label))}
+                                  <a href={row.link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                                    {row.link.label}
+                                    <ExternalLink size={13} aria-hidden="true" />
+                                  </a>
+                                  {row.text.slice(row.text.indexOf(row.link.label) + row.link.label.length)}
+                                </>
+                              ) : (
+                                row.text
+                              )}
                             </span>
                           </li>
                         ))}
@@ -160,6 +172,21 @@ const Experience: React.FC<ExperienceProps> = ({ theme }) => {
                           </li>
                         ))}
                       </ol>
+                    </>
+                  )}
+
+                  {item.tags && (
+                    <>
+                      <h3 className={subheading}>{item.tags.title}</h3>
+                      <ul className="flex flex-wrap gap-2">
+                        {item.tags.items.map((tag) => (
+                          <li key={tag} className={`px-3 py-1 text-sm rounded-full ${
+                            dark ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-700'
+                          }`}>
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
                     </>
                   )}
 

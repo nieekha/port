@@ -12,8 +12,12 @@ export interface Experience {
   /** One paragraph, or several */
   description: string | string[];
   links?: { label: string; href: string }[];
-  /** Labelled skill lines, e.g. { label: 'Frontend Engineering', text: '...' } */
-  stack?: { label: string; text: string }[];
+  /** Heading over the stack list; defaults to "Technical stack & infrastructure" */
+  stackTitle?: string;
+  /** Labelled lines, e.g. { label: 'Frontend Engineering', text: '...' }; link turns that part of the text into a link */
+  stack?: { label: string; text: string; link?: { label: string; href: string } }[];
+  /** Short skill tags shown at the end of the card */
+  tags?: { title: string; items: string[] };
   /** Client projects, numbered under the description */
   clients?: {
     name: string;
@@ -31,17 +35,57 @@ export interface Experience {
 const experience: Experience[] = [
   {
     title: 'Lead Tech Engineer',
-    org: 'Mr Bio (Key Foods International)',
+    org: 'Mr. Bio (Key Foods International Pvt. Ltd.)',
     date: 'Jul 2025 – Present',
-    location: 'Kathmandu, Nepal (Hybrid)',
+    location: 'Full-time · Hybrid · Kathmandu, Nepal',
     kind: 'work',
     current: true,
     description:
-      "The company's only technologist. I designed and built keyfoods.com.np, took over the mrbionp.com online store and got it running, and look after admin logins, access control and brand visuals.",
-    links: [
-      { label: 'keyfoods.com.np', href: 'https://keyfoods.com.np' },
-      { label: 'mrbionp.com', href: 'https://mrbionp.com' }
-    ]
+      "Sole technical lead responsible for the company's digital infrastructure, web engineering, e-commerce operations and technology ecosystem. I oversee the development, deployment and maintenance of digital platforms while managing IT systems and supporting the company's online growth.",
+    stackTitle: 'Key responsibilities & contributions',
+    stack: [
+      {
+        label: 'Web Engineering & Development',
+        text: "Architected and developed the company's corporate website, keyfoods.com.np, using modern web technologies, building its digital presence and product ecosystem.",
+        link: { label: 'keyfoods.com.np', href: 'https://keyfoods.com.np' }
+      },
+      {
+        label: 'E-commerce Management',
+        text: 'Took ownership of mrbionp.com, restoring and managing its online store, product catalogues, website functionality and digital storefront operations.',
+        link: { label: 'mrbionp.com', href: 'https://mrbionp.com' }
+      },
+      {
+        label: 'Cloud Infrastructure & Deployment',
+        text: 'Manage website hosting, Cloudflare infrastructure, DNS configurations, domain management, deployment workflows and website maintenance.'
+      },
+      {
+        label: 'IT Administration & Security',
+        text: 'Oversee Google Workspace administration, organisational accounts, administrative access, credential management and access control across digital platforms.'
+      },
+      {
+        label: 'SEO & Search Visibility',
+        text: 'Handle technical SEO, website optimisation, search engine indexing, metadata, structured content and organic search visibility.'
+      },
+      {
+        label: 'Digital Marketing & Brand Management',
+        text: 'Manage digital marketing operations across Meta platforms, support advertising campaigns, and develop brand assets, product graphics, packaging labels and promotional creatives.'
+      },
+      {
+        label: 'E-commerce Marketplace Operations',
+        text: 'Manage Daraz product listings, catalogue information, product descriptions, pricing and marketplace operations.'
+      },
+      {
+        label: 'Digital Systems & Automation',
+        text: 'Develop internal business tools and workflows, including Google Sheets-based inventory, stock tracking and transaction management systems.'
+      }
+    ],
+    tags: {
+      title: 'Core domains',
+      items: [
+        'Web Development', 'Next.js', 'React', 'JavaScript', 'Cloudflare', 'DNS & Domain Management', 'E-commerce',
+        'Technical SEO', 'Google Workspace', 'Meta Business Suite', 'IT Administration', 'Business Automation'
+      ]
+    }
   },
   {
     title: 'Freelance Full-Stack Web Developer',
