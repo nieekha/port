@@ -1,50 +1,18 @@
 import React from 'react';
-import { ExternalLink } from 'lucide-react';
-
-interface Certification {
-  title: string;
-  issuer: string;
-  date: string;
-  logo: { src: string; alt: string };
-  skills?: string[];
-  credentialId?: string;
-  credentialUrl?: string;
-}
-
-const certifications: Certification[] = [
-  {
-    title: 'Microsoft Azure AI Essentials Professional Certificate',
-    issuer: 'Microsoft & LinkedIn Learning',
-    logo: { src: '/logos/microsoft.svg', alt: 'Microsoft logo' },
-    date: 'Dec 2025',
-    skills: ['Machine Learning', 'Azure AI Studio', 'Generative AI'],
-    credentialId: '929c020370dd4adf49300ef64be0a95702e9cc64bdaedef50616946de6c35d50',
-    credentialUrl: 'https://www.linkedin.com/learning/certificates/929c020370dd4adf49300ef64be0a95702e9cc64bdaedef50616946de6c35d50'
-  },
-  {
-    title: 'Artificial Intelligence Fundamentals',
-    issuer: 'IBM SkillsBuild',
-    logo: { src: '/logos/ibm.svg', alt: 'IBM logo' },
-    date: 'Dec 2025',
-    skills: ['Machine Learning', 'NLP', 'Computer Vision', 'AI Ethics'],
-    credentialId: '52dec9ba-f27c-4bab-b096-c4453bfac439',
-    credentialUrl: 'https://www.credly.com/badges/52dec9ba-f27c-4bab-b096-c4453bfac439'
-  },
-  {
-    title: 'AWS Blockchain Node Runners for BNB Chain',
-    issuer: 'Binance Academy & AWS',
-    logo: { src: '/logos/binance.svg', alt: 'Binance logo' },
-    date: 'Nov 2025',
-    credentialId: '79a521cf258f63ff1953f8307049af56a00a183a6f3fddc26e624c08cd1d5177',
-    credentialUrl: 'https://www.binance.com/en/academy/courses/certificate/79a521cf258f63ff1953f8307049af56a00a183a6f3fddc26e624c08cd1d5177'
-  }
-];
+import { ArrowRight, ExternalLink } from 'lucide-react';
+import certifications from '../data/certificationsData';
+import { Link } from '../router';
 
 interface CertificationsProps {
   theme: 'light' | 'dark';
+  /** Show every certification (the /certifications page) instead of the featured ones */
+  showAll?: boolean;
 }
 
-const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
+const Certifications: React.FC<CertificationsProps> = ({ theme, showAll = false }) => {
+  const list = showAll ? certifications : certifications.filter((c) => c.featured);
+  const hiddenCount = certifications.length - list.length;
+
   return (
     <section id="certifications" className={`py-24 px-6 lg:px-12 transition-colors duration-300 ${
       theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50'
@@ -54,20 +22,26 @@ const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
           Certifications
         </h2>
         <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} mb-12 max-w-2xl`}>
-          Courses I've completed to build on my work in AI and cloud.
+          {showAll
+            ? 'Every course and training program I\'ve completed, from AI and cloud to web, mobile and hardware.'
+            : 'Courses I\'ve completed to build on my work in AI and cloud.'}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {certifications.map((cert) => (
+          {list.map((cert) => (
             <div
               key={cert.title}
               className={`flex gap-5 p-6 rounded-lg transition-all duration-300 ${
                 theme === 'dark' ? 'bg-gray-800' : 'bg-white'
               }`}
             >
-              <div className={`shrink-0 h-12 w-12 rounded-lg bg-white flex items-center justify-center p-2.5 ${
-                theme === 'dark' ? '' : 'ring-1 ring-gray-200'
-              }`}>
-                <img src={cert.logo.src} alt={cert.logo.alt} className="h-full w-full object-contain" />
+              <div className={`shrink-0 h-12 w-12 rounded-lg bg-white flex items-center justify-center overflow-hidden ${
+                cert.logo.fill ? '' : 'p-2.5'
+              } ${theme === 'dark' ? '' : 'ring-1 ring-gray-200'}`}>
+                <img
+                  src={cert.logo.src}
+                  alt={cert.logo.alt}
+                  className={`h-full w-full ${cert.logo.fill ? 'object-cover' : 'object-contain'}`}
+                />
               </div>
               <div className="min-w-0">
                 <h3 className={`text-lg font-bold mb-1 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
@@ -75,6 +49,7 @@ const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
                 </h3>
                 <p className={`text-sm mb-3 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
                   {cert.issuer} · {cert.date}
+                  {cert.detail && <> · {cert.detail}</>}
                 </p>
                 {cert.skills && (
                   <div className="flex flex-wrap gap-2 mb-4">
@@ -104,7 +79,7 @@ const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
                       theme === 'dark' ? 'text-blue-400 hover:text-blue-300' : 'text-blue-600 hover:text-blue-800'
                     }`}
                   >
-                    <span>Show credential</span>
+                    <span>{cert.linkLabel ?? 'Show credential'}</span>
                     <ExternalLink size={16} aria-hidden="true" />
                   </a>
                 )}
@@ -112,6 +87,21 @@ const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
             </div>
           ))}
         </div>
+        {!showAll && hiddenCount > 0 && (
+          <div className="mt-10">
+            <Link
+              to="/certifications"
+              className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:-translate-y-1 ${
+                theme === 'dark'
+                  ? 'border border-gray-700 text-gray-200 hover:border-blue-400 hover:text-blue-400'
+                  : 'border border-gray-300 text-gray-800 bg-white hover:border-blue-600 hover:text-blue-600'
+              }`}
+            >
+              Show all certifications ({certifications.length})
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

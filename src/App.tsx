@@ -37,7 +37,7 @@ function App() {
 
   // Page title, unknown paths, and scrolling when the page changes
   useEffect(() => {
-    if (path !== '/' && path !== '/projects' && path !== '/playground') {
+    if (!['/', '/projects', '/playground', '/certifications'].includes(path)) {
       history.replaceState(null, '', '/');
       window.dispatchEvent(new PopStateEvent('popstate'));
       return;
@@ -45,6 +45,7 @@ function App() {
     document.title =
       path === '/projects' ? 'Projects | Nitesh Panthi'
       : path === '/playground' ? 'Playground | Nitesh Panthi'
+      : path === '/certifications' ? 'Certifications | Nitesh Panthi'
       : 'Crafted by Nitesh';
     const hash = window.location.hash;
     requestAnimationFrame(() => {
@@ -72,6 +73,11 @@ function App() {
           <div className={`pt-12 ${theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50'}`}>
             <Projects theme={theme} />
             <NextPageLink theme={theme} surface="gray" to="/playground" eyebrow="Want something more playful?" label="Play my browser games" />
+          </div>
+        ) : path === '/certifications' ? (
+          <div className={`pt-12 ${theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50'}`}>
+            <Certifications theme={theme} showAll />
+            <NextPageLink theme={theme} surface="gray" to="/projects" eyebrow="See the skills in action" label="Browse my projects" />
           </div>
         ) : path === '/playground' ? (
           <div className={`pt-12 ${theme === 'dark' ? 'bg-gray-900' : 'bg-white'}`}>

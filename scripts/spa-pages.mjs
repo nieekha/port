@@ -3,7 +3,7 @@
 // and use it as 404.html so any other path still opens the site.
 import { copyFileSync, mkdirSync } from 'node:fs';
 
-const pages = ['projects', 'playground'];
+const pages = ['projects', 'playground', 'certifications'];
 
 for (const page of pages) {
   mkdirSync(`dist/${page}`, { recursive: true });
