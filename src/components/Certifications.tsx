@@ -26,11 +26,11 @@ const Certifications: React.FC<CertificationsProps> = ({ theme, showAll = false 
             ? 'Every course and training program I\'ve completed, from AI and cloud to web, mobile and hardware.'
             : 'Courses I\'ve completed to build on my work in AI and cloud.'}
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:auto-rows-fr gap-8">
           {list.map((cert) => (
             <div
               key={cert.title}
-              className={`flex gap-5 p-6 rounded-lg transition-all duration-300 ${
+              className={`flex h-full gap-5 p-6 rounded-lg transition-all duration-300 ${
                 theme === 'dark' ? 'bg-gray-800' : 'bg-white'
               }`}
             >
@@ -43,7 +43,7 @@ const Certifications: React.FC<CertificationsProps> = ({ theme, showAll = false 
                   className={`h-full w-full ${cert.logo.fill ? 'object-cover' : 'object-contain'}`}
                 />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1 flex flex-col">
                 <h3 className={`text-lg font-bold mb-1 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
                   {cert.title}
                 </h3>
@@ -62,6 +62,7 @@ const Certifications: React.FC<CertificationsProps> = ({ theme, showAll = false 
                     ))}
                   </div>
                 )}
+                <div className="mt-auto">
                 {cert.credentialId && (
                   <p
                     className={`text-xs mb-3 truncate ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}
@@ -83,6 +84,7 @@ const Certifications: React.FC<CertificationsProps> = ({ theme, showAll = false 
                     <ExternalLink size={16} aria-hidden="true" />
                   </a>
                 )}
+                </div>
               </div>
             </div>
           ))}

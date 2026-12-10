@@ -39,6 +39,7 @@ const certifications: Certification[] = [
     logo: { src: '/logos/binance.svg', alt: 'Binance logo' },
     date: 'Nov 2025',
     featured: true,
+    skills: ['Blockchain Nodes', 'AWS', 'BNB Chain'],
     credentialId: '79a521cf258f63ff1953f8307049af56a00a183a6f3fddc26e624c08cd1d5177',
     credentialUrl: 'https://www.binance.com/en/academy/courses/certificate/79a521cf258f63ff1953f8307049af56a00a183a6f3fddc26e624c08cd1d5177'
   },
