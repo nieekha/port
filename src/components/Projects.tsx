@@ -102,7 +102,7 @@ const Projects: React.FC<ProjectsProps> = ({ theme }) => {
           My Projects
         </h2>
         <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} mb-12 max-w-2xl`}>
-          Real work I've built and shipped: company websites, an online store, AI projects and a web app for a family.
+          Real work I've built and shipped: company and NGO websites, online stores, AI projects and a web app for a family.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projectsData.map((project) => (
