@@ -74,7 +74,7 @@ export const homeStructuredData = () => ({
       address: { '@type': 'PostalAddress', addressLocality: 'Kathmandu', addressCountry: 'NP' },
       sameAs: [
         'https://github.com/nieekha',
-        'https://www.linkedin.com/in/nitesh-panthi-6a4a57315/',
+        'https://www.linkedin.com/in/nitesh-p-6a4a57315/',
         'https://x.com/nt3shh'
       ]
     }

@@ -90,7 +90,7 @@ const Contact: React.FC<ContactProps> = ({ theme }) => {
                 <span>x.com/nt3shh</span>
               </a>
               <a 
-                href="https://www.linkedin.com/in/nitesh-panthi-6a4a57315/" 
+                href="https://www.linkedin.com/in/nitesh-p-6a4a57315/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className={`flex items-center gap-3 transition-colors duration-300 ${
@@ -100,7 +100,7 @@ const Contact: React.FC<ContactProps> = ({ theme }) => {
                 }`}
               >
                 <Linkedin size={20} />
-                <span>linkedin.com/nitesh panthi</span>
+                <span>linkedin.com/in/nitesh-p-6a4a57315</span>
               </a>
               <a 
                 href="https://www.facebook.com/electrify.nitesh/" 

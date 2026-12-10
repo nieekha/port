@@ -70,7 +70,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
               <Twitter size={20} />
             </a>
             <a 
-              href="https://www.linkedin.com/in/nitesh-panthi-6a4a57315/" 
+              href="https://www.linkedin.com/in/nitesh-p-6a4a57315/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-all duration-300 transform hover:-translate-y-1"
