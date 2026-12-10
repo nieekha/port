@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
+import DistanceBadge from './DistanceBadge';
 
 interface HeroProps {
   theme: 'light' | 'dark';
@@ -107,6 +108,7 @@ const Hero: React.FC<HeroProps> = ({ theme }) => {
       }`}
     >
       <div className="max-w-4xl mx-auto text-center">
+        <DistanceBadge theme={theme} />
         <h1 
           ref={titleRef}
           className={`text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 transform will-change-transform ${
