@@ -1,10 +1,11 @@
 import React from 'react';
-import { Award, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 
 interface Certification {
   title: string;
   issuer: string;
   date: string;
+  logo: { src: string; alt: string };
   skills?: string[];
   credentialId?: string;
   credentialUrl?: string;
@@ -14,6 +15,7 @@ const certifications: Certification[] = [
   {
     title: 'Microsoft Azure AI Essentials Professional Certificate',
     issuer: 'Microsoft & LinkedIn Learning',
+    logo: { src: '/logos/microsoft.svg', alt: 'Microsoft logo' },
     date: 'Dec 2025',
     skills: ['Machine Learning', 'Azure AI Studio', 'Generative AI'],
     credentialId: '929c020370dd4adf49300ef64be0a95702e9cc64bdaedef50616946de6c35d50',
@@ -22,6 +24,7 @@ const certifications: Certification[] = [
   {
     title: 'Artificial Intelligence Fundamentals',
     issuer: 'IBM SkillsBuild',
+    logo: { src: '/logos/ibm.svg', alt: 'IBM logo' },
     date: 'Dec 2025',
     skills: ['Machine Learning', 'NLP', 'Computer Vision', 'AI Ethics'],
     credentialId: '52dec9ba-f27c-4bab-b096-c4453bfac439',
@@ -30,6 +33,7 @@ const certifications: Certification[] = [
   {
     title: 'AWS Blockchain Node Runners for BNB Chain',
     issuer: 'Binance Academy & AWS',
+    logo: { src: '/logos/binance.svg', alt: 'Binance logo' },
     date: 'Nov 2025',
     credentialId: '79a521cf258f63ff1953f8307049af56a00a183a6f3fddc26e624c08cd1d5177',
     credentialUrl: 'https://www.binance.com/en/academy/courses/certificate/79a521cf258f63ff1953f8307049af56a00a183a6f3fddc26e624c08cd1d5177'
@@ -60,10 +64,10 @@ const Certifications: React.FC<CertificationsProps> = ({ theme }) => {
                 theme === 'dark' ? 'bg-gray-800' : 'bg-white'
               }`}
             >
-              <div className={`shrink-0 h-12 w-12 rounded-full flex items-center justify-center ${
-                theme === 'dark' ? 'bg-blue-500/15 text-blue-400' : 'bg-blue-100 text-blue-600'
+              <div className={`shrink-0 h-12 w-12 rounded-lg bg-white flex items-center justify-center p-2.5 ${
+                theme === 'dark' ? '' : 'ring-1 ring-gray-200'
               }`}>
-                <Award size={24} aria-hidden="true" />
+                <img src={cert.logo.src} alt={cert.logo.alt} className="h-full w-full object-contain" />
               </div>
               <div className="min-w-0">
                 <h3 className={`text-lg font-bold mb-1 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>

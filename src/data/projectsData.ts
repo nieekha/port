@@ -20,6 +20,14 @@ const projectsData: ProjectData[] = [
   },
   {
     id: 2,
+    title: "Focus Multi Agro Website",
+    description: "Bilingual English and Nepali website for an agriculture company in Butwal. Six service pages (moringa, floriculture, watermelon, soil testing, farmer training, agro inputs), a farming guides blog, a filterable photo gallery with lightbox, a before-and-after harvest slider and a spam-protected contact form. Static Next.js export with hreflang, sitemap and structured data for SEO.",
+    image: "/projects/focus-agro.jpg",
+    technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript", "SEO"],
+    note: "Client website, not launched yet"
+  },
+  {
+    id: 3,
     title: "Football Highlights Generator",
     description: "Finds goals in football match video with two YOLO models (ball and goalposts) and cuts the moments before and after each goal into a highlight reel. Team project.",
     image: "/projects/football-highlights.jpg",
@@ -27,7 +35,7 @@ const projectsData: ProjectData[] = [
     githubUrl: "https://github.com/nieekha/football-highlights-generator"
   },
   {
-    id: 3,
+    id: 4,
     title: "Ojara Collection Online Store",
     description: "Storefront for a clothing brand: product catalog, shop filters with search and sort, product pages and a slide-over cart. Deployed on Cloudflare Workers.",
     image: "/projects/ojara.jpg",
@@ -35,7 +43,7 @@ const projectsData: ProjectData[] = [
     githubUrl: "https://github.com/nieekha/ojara-collection"
   },
   {
-    id: 4,
+    id: 5,
     title: "Live Music Restaurant Recommender",
     description: "Django web app that recommends live music restaurants in Kathmandu using user-based collaborative filtering on ratings. Team project.",
     image: "/projects/lmrr.svg",
@@ -43,7 +51,7 @@ const projectsData: ProjectData[] = [
     githubUrl: "https://github.com/Tricch/LMRR"
   },
   {
-    id: 5,
+    id: 6,
     title: "Chores Quest",
     description: "A web app that turns household chores into a game for a family. Parents create quests with point values and approve them when they're done. Kids earn spendable points and permanent XP, level up every 200 XP, trade points for rewards in a shop and compete on a leaderboard. Separate parent and kid logins, each with their own dashboard.",
     image: "/projects/chores-quest.jpg",
