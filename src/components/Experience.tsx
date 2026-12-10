@@ -18,7 +18,7 @@ const Experience: React.FC<ExperienceProps> = ({ theme }) => {
       <div className="max-w-3xl mx-auto">
         <h1 className={`text-3xl font-bold mb-3 ${dark ? 'text-white' : 'text-gray-900'}`}>Experience</h1>
         <p className={`max-w-2xl ${dark ? 'text-gray-300' : 'text-gray-600'}`}>
-          Where I've worked and volunteered, newest first.
+          My work, most recent first, followed by volunteering.
         </p>
 
         {/* Key to the two kinds of bubble */}
@@ -97,9 +97,9 @@ const Experience: React.FC<ExperienceProps> = ({ theme }) => {
                       <h3 className={`mt-5 mb-2 text-xs font-semibold uppercase tracking-wider ${muted}`}>
                         Client websites
                       </h3>
-                      <ul className="space-y-1.5">
+                      <ul className="space-y-1">
                         {item.clients.map((client) => (
-                          <li key={client.name} className="flex items-start gap-2.5 text-sm">
+                          <li key={client.name} className="flex items-start gap-2.5 text-sm py-1">
                             <span aria-hidden="true" className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${dark ? 'bg-gray-500' : 'bg-gray-400'}`} />
                             <span>
                               {client.href ? (
@@ -118,6 +118,7 @@ const Experience: React.FC<ExperienceProps> = ({ theme }) => {
                                 <span className={`font-medium ${dark ? 'text-gray-200' : 'text-gray-800'}`}>{client.name}</span>
                               )}
                               {client.note && <span className={muted}> · {client.note}</span>}
+                              <span className={`block mt-0.5 ${dark ? 'text-gray-400' : 'text-gray-600'}`}>{client.about}</span>
                             </span>
                           </li>
                         ))}
